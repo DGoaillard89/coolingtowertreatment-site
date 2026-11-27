@@ -7,31 +7,75 @@ Edit content in services.py / posts.py / this file, then re-run. Never hand-edit
 import datetime
 import html
 import json
+import glob
 import os
 import re
+import shutil
 import sys
+from zoneinfo import ZoneInfo
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 SITE = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 
 from services import SERVICES, SERVICE_BY_SLUG  # noqa: E402
-from posts import POSTS  # noqa: E402
+from posts import POSTS as ALL_POSTS  # noqa: E402
 
 DOMAIN = "https://coolingtowertreatment.co.uk"
 BRAND = "Cooling Tower Treatment"
 PHONE = "020 3633 6064"
 TEL = "tel:+442036336064"
-TODAY = datetime.date.today().isoformat()
+LONDON = ZoneInfo("Europe/London")
+
+
+def build_now():
+    """'Now' in Europe/London. Override with BUILD_NOW="2027-01-15 12:00" (London time) to preview."""
+    override = os.environ.get("BUILD_NOW", "").strip()
+    if override:
+        return datetime.datetime.strptime(override, "%Y-%m-%d %H:%M").replace(tzinfo=LONDON)
+    return datetime.datetime.now(LONDON)
+
+
+NOW = build_now()
+
+
+def publish_dt(p):
+    """Post publish datetime (aware, Europe/London) from its "date": "YYYY-MM-DD HH:MM" (date-only = 09:00)."""
+    raw = p["date"].strip()
+    fmt = "%Y-%m-%d %H:%M" if " " in raw else "%Y-%m-%d"
+    dt = datetime.datetime.strptime(raw, fmt)
+    if fmt == "%Y-%m-%d":
+        dt = dt.replace(hour=9)
+    return dt.replace(tzinfo=LONDON)
+
+
+def _prepare(p):
+    q = dict(p)
+    dt = publish_dt(p)
+    q["dt"] = dt
+    q["date"] = dt.date().isoformat()  # date-only, used for visible dates and sitemap
+    q["iso"] = dt.isoformat()  # e.g. 2026-12-03T10:42:00+00:00 (BST months +01:00)
+    return q
+
+
+_ALL = [_prepare(p) for p in ALL_POSTS]
+# A post is published once its publish datetime has passed. Queued posts are skipped entirely.
+POSTS = [p for p in _ALL if p["dt"] <= NOW]
+QUEUED = [p for p in _ALL if p["dt"] > NOW]
 # Sitemap <lastmod> for non-post pages. Bump this by hand when page content changes, so a plain
 # rebuild doesn't pretend every page changed. Posts use their own "date".
 LASTMOD = "2026-10-28"
 OG_IMAGE = DOMAIN + "/assets/og-image.png"
+# Per-post OG images are rendered locally (python3 _tools/og_post.py <slug>, needs Chrome) into _tools/og-posts/
+# and committed. The build copies them to assets/og/ only once the post is published. If one is missing
+# (e.g. in CI) the post falls back to the site's default OG image.
+OG_SRC = os.path.join(HERE, "og-posts")
+OG_OUT = os.path.join(SITE, "assets", "og")
 LOGO_PNG = DOMAIN + "/assets/logo.png"
 AREAS = ["London", "Home Counties", "United Kingdom"]
 
 # Newest first; posts sharing a date keep their POSTS order (later in the list = newer).
-POSTS_SORTED = [p for _, p in sorted(enumerate(POSTS), key=lambda ip: (ip[1]["date"], ip[0]), reverse=True)]
+POSTS_SORTED = [p for _, p in sorted(enumerate(POSTS), key=lambda ip: (ip[1]["dt"], ip[0]), reverse=True)]
 POST_BY_SLUG = {p["slug"]: p for p in POSTS}
 
 LOGO_SVG = (
@@ -121,7 +165,8 @@ def faq_ld(faqs):
 
 
 # ---------------------------------------------------------------- chrome
-def head(title, desc, path, lds, root, og_type="website", noindex=False):
+def head(title, desc, path, lds, root, og_type="website", noindex=False, og_image=None):
+    og_image = og_image or OG_IMAGE
     if len(title) > 60:
         print(f"  !! title too long ({len(title)}): {title}")
     if len(desc) > 155:
@@ -144,7 +189,7 @@ def head(title, desc, path, lds, root, og_type="website", noindex=False):
   <meta property="og:description" content="{esc(desc)}" />
   <meta property="og:type" content="{og_type}" />
   <meta property="og:url" content="{url}" />
-  <meta property="og:image" content="{OG_IMAGE}" />
+  <meta property="og:image" content="{og_image}" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
   <meta property="og:image:alt" content="Cooling Tower Treatment: water treatment and Legionella control for cooling towers" />
@@ -152,7 +197,7 @@ def head(title, desc, path, lds, root, og_type="website", noindex=False):
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="{esc(title)}" />
   <meta name="twitter:description" content="{esc(desc)}" />
-  <meta name="twitter:image" content="{OG_IMAGE}" />
+  <meta name="twitter:image" content="{og_image}" />
   <meta name="theme-color" content="#0b1a2a" />
   <link rel="icon" href="{root}assets/favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="{root}assets/apple-touch-icon.png" />
@@ -249,15 +294,15 @@ def footer(root):
         </div>
       </div>
       <div class="footer-bottom">
-        <span>© <span data-year>{datetime.date.today().year}</span> {BRAND}. All rights reserved.</span>
+        <span>© <span data-year>{NOW.year}</span> {BRAND}. All rights reserved.</span>
         <span>Nationwide · Specialising in London &amp; the Home Counties<button class="cookie-settings" type="button" data-cookie-settings hidden>Cookie settings</button></span>
       </div>
     </div>
   </footer>"""
 
 
-def page(out_path, title, desc, canonical_path, main, page_key, lds, root="", og_type="website", noindex=False):
-    doc = f"""{head(title, desc, canonical_path, lds, root, og_type, noindex)}
+def page(out_path, title, desc, canonical_path, main, page_key, lds, root="", og_type="website", noindex=False, og_image=None):
+    doc = f"""{head(title, desc, canonical_path, lds, root, og_type, noindex, og_image)}
 <body data-page="{page_key}" data-root="{root}">
 {header(root)}
 
@@ -438,15 +483,29 @@ def word_count(body):
     return len(strip_tags(body).split())
 
 
+def post_og_image(p):
+    """Copy the post's pre-rendered OG PNG into assets/og/ and return its URL, or the default if there isn't one."""
+    src = os.path.join(OG_SRC, p["slug"] + ".png")
+    if not os.path.exists(src):
+        print(f"  (no OG image for {p['slug']}, using the default)")
+        return OG_IMAGE
+    os.makedirs(OG_OUT, exist_ok=True)
+    dst = os.path.join(OG_OUT, p["slug"] + ".png")
+    if not os.path.exists(dst) or open(src, "rb").read() != open(dst, "rb").read():
+        shutil.copyfile(src, dst)
+    return f"{DOMAIN}/assets/og/{p['slug']}.png"
+
+
 def build_post(p):
     root = "../"
+    og = post_og_image(p)
     body = p["body"].replace("{R}", root)
     words = word_count(body)
     mins = max(3, round(words / 200))
     path = f'blog/{p["slug"]}.html'
     crumbs = [("Home", ""), ("Blog", "blog/"), (p["title"], None)]
     meta = f"""          <ul class="post-meta">
-            <li><b>Published</b><time datetime="{p["date"]}">{fmt_date(p["date"])}</time></li>
+            <li><b>Published</b><time datetime="{p["iso"]}">{fmt_date(p["date"])}</time></li>
             <li><b>Reading time</b>{mins} min</li>
             <li><b>By</b>{BRAND}</li>
           </ul>
@@ -455,7 +514,7 @@ def build_post(p):
         f'            <li><a href="{root}{s}.html">{icon(SERVICE_BY_SLUG[s]["icon"], root)}{esc(SERVICE_BY_SLUG[s]["short"])}</a></li>' for s in p["services"]
     )
     others = [q for q in POSTS_SORTED if q["slug"] != p["slug"]]
-    others.sort(key=lambda q: (len(set(q["services"]) & set(p["services"])), q["date"]), reverse=True)
+    others.sort(key=lambda q: (len(set(q["services"]) & set(p["services"])), q["dt"]), reverse=True)
     others = others[:3]
     rel_html = ""
     if others:
@@ -500,18 +559,18 @@ def build_post(p):
         "@type": "BlogPosting",
         "headline": p["title"],
         "description": p["desc"],
-        "datePublished": p["date"],
-        "dateModified": p.get("modified", p["date"]),
+        "datePublished": p["iso"],
+        "dateModified": p["iso"],
         "author": org_ld(),
         "publisher": org_ld(),
-        "image": {"@type": "ImageObject", "url": OG_IMAGE, "width": 1200, "height": 630},
+        "image": {"@type": "ImageObject", "url": og, "width": 1200, "height": 630},
         "mainEntityOfPage": {"@type": "WebPage", "@id": url_for(path)},
         "url": url_for(path),
         "inLanguage": "en-GB",
         "wordCount": words,
     }
     lds = [ld, breadcrumb_ld([("Home", ""), ("Blog", "blog/"), (p["title"], path)])]
-    page(path, p["seo_title"], p["desc"], path, main, "blog", lds, root, og_type="article")
+    page(path, p["seo_title"], p["desc"], path, main, "blog", lds, root, og_type="article", og_image=og)
     return path, words
 
 
@@ -538,7 +597,7 @@ def build_blog_index():
             "name": f"{BRAND} blog",
             "url": url_for("blog/"),
             "publisher": org_ld(),
-            "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": url_for(f'blog/{p["slug"]}.html'), "datePublished": p["date"]} for p in POSTS_SORTED],
+            "blogPost": [{"@type": "BlogPosting", "headline": p["title"], "url": url_for(f'blog/{p["slug"]}.html'), "datePublished": p["iso"]} for p in POSTS_SORTED],
         },
         breadcrumb_ld([("Home", ""), ("Blog", "blog/")]),
     ]
@@ -553,12 +612,45 @@ def build_sitemap(entries):
         f.write(f"User-agent: *\nAllow: /\n\nSitemap: {DOMAIN}/sitemap.xml\n")
 
 
+def remove_unpublished():
+    """Delete post pages / OG copies that aren't published (queued, renamed or removed), e.g. left by a preview."""
+    live = {p["slug"] for p in POSTS}
+    for f in sorted(glob.glob(os.path.join(SITE, "blog", "*.html"))):
+        slug = os.path.basename(f)[:-5]
+        if slug != "index" and slug not in live:
+            os.remove(f)
+            print(f"  removed unpublished page blog/{slug}.html")
+    for f in sorted(glob.glob(os.path.join(OG_OUT, "*.png"))):
+        if os.path.basename(f)[:-4] not in live:
+            os.remove(f)
+            print(f"  removed unpublished OG image assets/og/{os.path.basename(f)}")
+
+
+def check_no_queued_links():
+    """Fail the build if any generated page mentions a queued post (link, card, or OG image)."""
+    if not QUEUED:
+        return
+    bad = []
+    for f in glob.glob(os.path.join(SITE, "**", "*.html"), recursive=True) + [os.path.join(SITE, "sitemap.xml")]:
+        rel = os.path.relpath(f, SITE)
+        if rel.startswith(("_", ".")):
+            continue
+        text = open(f).read()
+        for q in QUEUED:
+            if f"{q['slug']}.html" in text or f"og/{q['slug']}.png" in text:
+                bad.append(f"{rel} -> {q['slug']}")
+    if bad:
+        sys.exit("!! Pages link to posts that aren't published yet:\n  " + "\n  ".join(bad))
+
+
 def main():
     from pages import build_home, build_services_hub, build_sectors, build_faqs, build_about, build_privacy, build_404
     from areas import AREAS, build_area, build_areas_hub
 
     TODAY = LASTMOD
-    entries = [("", TODAY)]
+    newest = max([LASTMOD] + [p["date"] for p in POSTS])  # home + blog index list the latest posts
+    remove_unpublished()
+    entries = [("", newest)]
     build_home()
     build_services_hub()
     entries.append(("services.html", TODAY))
@@ -579,14 +671,20 @@ def main():
         entries.append((build_area(a), TODAY))
     build_404()
     build_blog_index()
-    entries.append(("blog/", POSTS_SORTED[0]["date"] if POSTS_SORTED else TODAY))
+    entries.append(("blog/", newest))
     for p in POSTS_SORTED:
         path, words = build_post(p)
-        entries.append((path, p.get("modified", p["date"])))
+        entries.append((path, p["date"]))
         print(f"  post {p['date']} {words:>5} words  {p['slug']}")
     build_sitemap(entries)
-    print(f"Built {len(entries)} indexable pages + 404.")
+    check_no_queued_links()
+    print(f"Built {len(entries)} indexable pages + 404. Now (Europe/London): {NOW:%Y-%m-%d %H:%M}.")
+    for q in sorted(QUEUED, key=lambda q: q["dt"]):
+        print(f"  queued {q['dt']:%Y-%m-%d %H:%M}  {q['slug']}")
 
 
 if __name__ == "__main__":
-    main()
+    # Run via the importable module so pages.py / areas.py (which `import build`) share one NOW and post list.
+    import build
+
+    build.main()

@@ -1,9 +1,11 @@
 """Blog posts. Only posts listed here get published, linked or put in the sitemap.
 
-Keys: slug, title (H1/headline), seo_title (<=60 chars), date (YYYY-MM-DD), desc (<=155 chars),
+Keys: slug, title (H1/headline), seo_title (<=60 chars), date ("YYYY-MM-DD HH:MM", Europe/London publish
+time), desc (<=155 chars),
 tag (short category), topic (pre-fills the enquiry form), services (related service slugs), body (HTML).
 {R} in body is replaced with "../" (relative root from /blog/).
-Planned posts 3-12 are listed in _build-notes.md.
+A post with a future date is QUEUED: build.py skips it entirely (no page, no links, no sitemap) until that
+time has passed, then the scheduled GitHub Action publishes it. See "Scheduled publishing" in _build-notes.md.
 """
 
 POSTS = [
@@ -12,7 +14,7 @@ POSTS = [
         "slug": "how-often-should-a-cooling-tower-be-cleaned",
         "title": "How often should a cooling tower be cleaned and disinfected?",
         "seo_title": "How Often Should a Cooling Tower Be Cleaned? | HSG274",
-        "date": "2026-10-19",
+        "date": "2026-10-19 08:52",
         "desc": "How often HSG274 Part 1 (2024) expects cooling towers to be cleaned, why it depends on fouling, how a proper clean works and the signs yours is overdue.",
         "tag": "Cleaning",
         "topic": "Cooling tower cleaning and disinfection",
@@ -92,7 +94,7 @@ POSTS = [
         "slug": "notifying-local-authority-cooling-tower",
         "title": "Do you need to notify the council about your cooling tower?",
         "seo_title": "Cooling Tower Notification: Telling Your Local Authority",
-        "date": "2026-10-19",
+        "date": "2026-10-19 14:37",
         "desc": "The Notification of Cooling Towers and Evaporative Condensers Regulations 1992 explained: who notifies, what to send and when to update it.",
         "tag": "Compliance",
         "topic": "Cooling tower notification and compliance records",
@@ -164,7 +166,7 @@ POSTS = [
         "slug": "cooling-tower-start-up-after-shutdown",
         "title": "Bringing a cooling tower back into service after a shutdown",
         "seo_title": "Restarting a Cooling Tower After a Shutdown | HSG274",
-        "date": "2026-10-20",
+        "date": "2026-10-20 10:14",
         "desc": "Restarting an idle cooling tower? Why stagnant water is a Legionella risk, what HSG274 Part 1 expects before restart and a practical start-up sequence.",
         "tag": "Start-up",
         "topic": "Cooling tower start-up after a shutdown",
@@ -226,7 +228,7 @@ POSTS = [
         "slug": "positive-legionella-result-cooling-tower",
         "title": "Positive Legionella result in a cooling tower: the first 48 hours",
         "seo_title": "Positive Legionella Result in a Cooling Tower: First Steps",
-        "date": "2026-10-21",
+        "date": "2026-10-21 09:26",
         "desc": "Got a positive Legionella result from your cooling tower? A calm, practical guide to the first 48 hours: what HSG274 Part 1 expects and who to call.",
         "tag": "Results",
         "topic": "Positive Legionella result in a cooling tower",
@@ -297,7 +299,7 @@ POSTS = [
         "slug": "cooling-tower-dosing-failures",
         "title": "Dosing failures: spotting a struggling dosing system early",
         "seo_title": "Cooling Tower Dosing Failures: Early Warning Signs",
-        "date": "2026-10-21",
+        "date": "2026-10-21 15:48",
         "desc": "Cooling tower dosing systems fail quietly. The common causes, the warning signs to look for in your weekly checks and what to do when you spot one.",
         "tag": "Dosing",
         "topic": "Cooling tower dosing problems",
@@ -373,7 +375,7 @@ POSTS = [
         "slug": "cooling-tower-log-book",
         "title": "What should be in a cooling tower log book?",
         "seo_title": "What Should Be in a Cooling Tower Log Book? | ACOP L8",
-        "date": "2026-10-22",
+        "date": "2026-10-22 11:03",
         "desc": "What a cooling tower log book should contain under ACOP L8 and HSG274 Part 1, how long to keep records and the gaps inspectors tend to find.",
         "tag": "Records",
         "topic": "Cooling tower log book and records",
@@ -462,7 +464,7 @@ POSTS = [
         "slug": "data-centre-cooling-tower-water-treatment",
         "title": "Data centre cooling towers: water treatment without risking uptime",
         "seo_title": "Data Centre Cooling Tower Water Treatment & Legionella",
-        "date": "2026-10-23",
+        "date": "2026-10-23 08:39",
         "desc": "How data centres can stay on top of cooling tower water treatment, cleaning and Legionella control without putting uptime at risk.",
         "tag": "Sectors",
         "topic": "Data centre cooling tower water treatment",
@@ -537,7 +539,7 @@ POSTS = [
         "slug": "dip-slides-tvc-cooling-tower",
         "title": "Dip slides and TVCs explained: reading your weekly checks",
         "seo_title": "Cooling Tower Dip Slides and TVCs Explained",
-        "date": "2026-10-24",
+        "date": "2026-10-24 10:21",
         "desc": "How cooling tower dip slides work, how to take and read one properly, what TVC results mean against HSG274 Part 1 action levels and common mistakes.",
         "tag": "Monitoring",
         "topic": "Dip slides and TVC monitoring",
@@ -614,7 +616,7 @@ POSTS = [
         "slug": "cooling-tower-vs-evaporative-condenser",
         "title": "Cooling tower or evaporative condenser? What it means for Legionella control",
         "seo_title": "Cooling Tower vs Evaporative Condenser: Legionella Control",
-        "date": "2026-10-24",
+        "date": "2026-10-24 16:05",
         "desc": "How cooling towers and evaporative condensers differ, why both carry a Legionella risk, and what changes for treatment, cleaning and monitoring.",
         "tag": "Systems",
         "topic": "Evaporative condenser treatment",
@@ -678,7 +680,7 @@ POSTS = [
         "slug": "cooling-tower-bleed-conductivity-control",
         "title": "Bleed-off and conductivity control: getting cycles of concentration right",
         "seo_title": "Cooling Tower Bleed-Off & Cycles of Concentration",
-        "date": "2026-10-26",
+        "date": "2026-10-26 13:17",
         "desc": "What cycles of concentration mean, how bleed-off and conductivity control work, and what happens when the setpoint is too high or too low.",
         "tag": "Chemistry",
         "topic": "Cooling tower bleed and conductivity control",
@@ -744,7 +746,7 @@ POSTS = [
         "slug": "cooling-tower-handover-checklist",
         "title": "Taking over a site with cooling towers: a handover checklist",
         "seo_title": "Taking Over a Site With Cooling Towers: Handover Checklist",
-        "date": "2026-10-27",
+        "date": "2026-10-27 09:58",
         "desc": "New FM contract, new lease or newly acquired site with cooling towers? A practical handover checklist covering records, roles, notification and the plant.",
         "tag": "Compliance",
         "topic": "Cooling tower site handover",
@@ -831,7 +833,7 @@ POSTS = [
         "slug": "cooling-tower-heatwave-legionella-risk",
         "title": "Heatwaves and cooling towers: why hot spells test your controls",
         "seo_title": "Heatwaves and Cooling Towers: Managing Legionella Risk",
-        "date": "2026-10-28",
+        "date": "2026-10-28 12:44",
         "desc": "Why hot weather puts cooling tower Legionella controls under pressure, what tends to go wrong in a heatwave and a practical checklist before the next one.",
         "tag": "Seasonal",
         "topic": "Cooling tower heatwave preparation",
