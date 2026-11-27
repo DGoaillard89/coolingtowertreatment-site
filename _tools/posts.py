@@ -898,4 +898,135 @@ POSTS = [
         "cta_title": "Want your towers ready for the next hot spell?",
         "cta_text": "We'll check the dosing, chemical stock, bleed and tower condition, and agree a sensible monitoring plan for high-load periods.",
     },
+    # ------------------------------------------------------------------ 13
+    {
+        "slug": "cooling-tower-cold-weather-freeze-protection",
+        "title": "Cold snaps and cooling towers: freeze protection without losing Legionella control",
+        "seo_title": "Cooling Tower Freeze Protection in a Cold Snap",
+        "date": "2026-11-27 08:21",
+        "desc": "How to protect a cooling tower from frost and ice in winter without letting Legionella control slip: heaters, lagging, dosing lines and low-load running.",
+        "tag": "Seasonal",
+        "topic": "Cooling tower winter and frost protection",
+        "services": ["cooling-tower-water-treatment", "chemical-dosing-biocide-control", "cooling-tower-shutdown-start-up-commissioning"],
+        "body": """
+          <p>The first proper frost of the winter tends to bring the same phone call. Someone's been up on the roof, there's ice on the tower, and the question is "should we just drain it?"</p>
+          <p>Usually, no. Not in a panic, anyway. Cold weather does change how a cooling tower behaves, and it can catch out a treatment programme that was set up with summer in mind. But most freeze problems are easy to head off if you get a few things sorted before the cold arrives. Here's what we look at.</p>
+
+          <h2>Cold water doesn't mean no Legionella risk</h2>
+          <p>It's tempting to think winter is the easy season. <em>Legionella</em> doesn't grow much below 20°C, and on a frosty morning the tower looks anything but warm. The trouble is that the water in a working tower is still picking up heat from the building or the process. Return water can easily sit in the range bacteria like, even when it's freezing outside.</p>
+          <p>And the bacteria don't go anywhere. Biofilm on the fill and sludge in the pond are still there in January. ACOP L8 and HSG274 Part 1 apply all year round, so your weekly checks, dosing and records carry on whatever the weather. If anything, winter is when they're most likely to quietly slip.</p>
+
+          <h2>What actually goes wrong in a freeze</h2>
+          <p>It's rarely the tower itself that causes the headache. It's the small stuff around it:</p>
+          <ul>
+            <li><strong>Frozen dosing lines.</strong> A thin chemical line running across a roof is one of the first things to freeze. The pump keeps ticking and the display looks happy, but nothing's reaching the water. That's a dosing failure, even if nobody can see it.</li>
+            <li><strong>Frozen make-up and float valves.</strong> If the make-up freezes, the pond level drops. Pumps can run dry or trip.</li>
+            <li><strong>Frozen bleed and sample lines.</strong> No bleed means the water concentrates. A frozen sample point means the weekly dip slide either doesn't get taken or gets taken from somewhere it shouldn't.</li>
+            <li><strong>Ice on the air inlets and fill.</strong> Ice build-up can damage fill packs and knock drift eliminators out of place. Damaged eliminators let more aerosol escape once things warm up.</li>
+            <li><strong>Isolated cells and dead legs.</strong> At low load, sites often valve off a cell or a standby tower. Water left standing in it, untreated and not moving, is exactly what you don't want.</li>
+          </ul>
+          <p>Our post on <a href="{R}blog/cooling-tower-dosing-failures.html">dosing failures</a> covers the wider warning signs. Winter just adds frost to the list.</p>
+
+          <h2>Low load changes your chemistry too</h2>
+          <p>Lots of towers run at a fraction of their summer duty over winter. Less heat means less evaporation, which means less make-up and less bleed. If your inhibitor dosing is proportional to make-up, less of it goes in. Biocide still has to reach every part of the system, and slow, patchy flow makes that harder.</p>
+          <p>None of that's a problem if the programme has been set up for it. It's worth asking your treatment contractor whether the setpoints and dosing still make sense at winter loads, not just in July. Our post on <a href="{R}blog/cooling-tower-bleed-conductivity-control.html">bleed and conductivity control</a> goes into the chemistry side.</p>
+
+          <h2>A pre-winter checklist</h2>
+          <p>Ideally do this before the first hard frost. Ice already on the roof? It's still worth a walk-round today.</p>
+          <ol>
+            <li><strong>Check the basin heaters.</strong> If your tower has immersion heaters in the pond, test them and their thermostats. A heater that's been off since last March may not come back on by itself.</li>
+            <li><strong>Lag and trace-heat exposed pipework.</strong> Make-up, bleed, dosing and sample lines are the usual suspects. Check the insulation hasn't been squashed or pecked apart by birds.</li>
+            <li><strong>Look at how the fans are controlled.</strong> Many towers cycle fans or slow them down in cold weather so the water doesn't overcool and ice up. Follow the manufacturer's winter guidance for your model rather than guessing.</li>
+            <li><strong>Plan for isolated cells and standby units.</strong> Either keep them circulating with treatment, or drain them properly. HSG274 Part 1 says a system that's idle for a week or more, up to about a month, should still be dosed and circulated at least weekly. Off for longer than that, it should be drained and then cleaned and disinfected before it runs again.</li>
+            <li><strong>Check chemical stock and storage.</strong> Some treatment products don't like being frozen. Store them where the safety data sheet says, and get stock in before the Christmas break.</li>
+            <li><strong>Sort safe access.</strong> Icy roofs and ladders are a real hazard. Agree how weekly checks will be done safely on frosty mornings, and what happens if access isn't safe that day.</li>
+          </ol>
+
+          <div class="callout">
+            <span class="callout__k">A typical situation we see</span>
+            <p>Picture an office tower that's ticking over at low load in December. A cold snap freezes the biocide line where it runs across the roof. The pump carries on running, so nobody spots it for over a week. The next dip slide comes back noticeably higher than usual. A length of trace heating and a weekly "is it actually dosing?" check would have caught it on day one.</p>
+          </div>
+
+          <h2>Should you drain it?</h2>
+          <p>Sometimes draining down for the winter is the right call, especially for comfort cooling that genuinely isn't needed until spring. But it needs to be a planned decision, not a reaction to a frosty morning. A half-drained tower with water lying in the pond and pipework is the worst of both worlds.</p>
+          <p>If you do drain, drain it fully, leave drains open so water can't collect and write it in the log book. Then plan the restart properly. A drained tower still needs cleaning and disinfecting before it goes back into service. Our guide to <a href="{R}blog/cooling-tower-start-up-after-shutdown.html">bringing a tower back after a shutdown</a> walks through that, and our <a href="{R}cooling-tower-shutdown-start-up-commissioning.html">shutdown and start-up</a> service covers the planning.</p>
+
+          <h2>That big white plume</h2>
+          <p>One last winter quirk. On cold, damp days, towers can throw out a large white plume, and neighbours sometimes ring about it. Most of that is water vapour condensing in the cold air, much like your breath on a frosty morning. It isn't the same thing as drift, which is droplets of circulating water escaping the tower.</p>
+          <p>A big plume isn't a sign something's wrong. But it's a good prompt to check your drift eliminators are in one piece, especially after a spell of ice.</p>
+
+          <h2>The short version</h2>
+          <p>Keep the dosing reaching the water, keep water moving or drain it properly, protect the small pipes, and keep doing your weekly checks. If you'd like us to look over your tower before the worst of the winter, our <a href="{R}cooling-tower-water-treatment.html">water treatment</a> and <a href="{R}chemical-dosing-biocide-control.html">dosing</a> visits include frost checks on the kit. Give us a ring.</p>
+""",
+        "cta_title": "Want your tower checked before the next cold snap?",
+        "cta_text": "Tell us about your system and how it runs over winter. We'll check the dosing, heaters, lagging and standby units and give you a straight answer on what needs doing.",
+    },
+    # ------------------------------------------------------------------ 14
+    {
+        "slug": "comparing-cooling-tower-water-treatment-quotes",
+        "title": "Comparing cooling tower water treatment quotes: what should be in the price?",
+        "seo_title": "Comparing Cooling Tower Water Treatment Quotes",
+        "date": "2026-11-27 10:07",
+        "desc": "Getting quotes for cooling tower water treatment? What a proper contract should include, the items that often get left out and the questions worth asking.",
+        "tag": "Buying advice",
+        "topic": "Cooling tower water treatment quote",
+        "services": ["cooling-tower-water-treatment", "cooling-tower-monitoring-sampling", "chemical-dosing-biocide-control"],
+        "body": """
+          <p>This time of year, a lot of facilities managers are staring at next year's budget. Contracts are up for renewal, someone's asked for "three quotes", and the cooling tower line is one of the trickier ones to compare.</p>
+          <p>We get it. Two water treatment quotes can look miles apart on price and turn out to be for completely different jobs. One includes chemicals, sampling and the log book. The other is a monthly visit and not much else. So here's how we'd suggest comparing them, from people who write these quotes for a living.</p>
+
+          <h2>Start with what your site actually needs</h2>
+          <p>The scope shouldn't come from the contractor's standard price list. It should come from your <a href="{R}cooling-tower-legionella-risk-assessment.html">Legionella risk assessment</a> and written scheme. ACOP L8 and HSG274 Part 1 set the framework, and your assessment turns that into specifics for your towers: what's monitored, how often, who does it and what happens if results go out of range.</p>
+          <p>If your risk assessment is out of date, or doesn't really describe the plant you've got now, sort that first. Otherwise you're asking contractors to price against a moving target, and you'll get quotes that can't be compared.</p>
+
+          <h2>What a proper treatment quote should cover</h2>
+          <p>Here's the checklist we'd use. Not every site needs every line, but every quote should be clear about each one, even if it's to say "not included".</p>
+          <ul>
+            <li><strong>Service visits.</strong> How often an engineer visits and what they do while they're there: chemistry tests, a look at the tower, dosing and bleed checks, calibration and a log book update.</li>
+            <li><strong>Weekly checks.</strong> HSG274 Part 1 expects microbiological monitoring, usually dip slides, at least weekly. Is the contractor doing that, or are your site staff? If it's your team, does the quote include training and record sheets?</li>
+            <li><strong>Chemicals.</strong> Are treatment chemicals included, or charged per drum on top? This is one of the biggest reasons quotes look so different.</li>
+            <li><strong>Dosing equipment.</strong> Who owns the pumps, controller and bleed valve, and who maintains and calibrates them? Is repair or replacement covered?</li>
+            <li><strong><em>Legionella</em> sampling.</strong> HSG274 Part 1 expects sampling at least quarterly for routine operation. Check the quote says how often, and that samples go to a UKAS-accredited lab.</li>
+            <li><strong>Cleaning and disinfection.</strong> Often quoted separately. Check how many cleans a year are priced and whether that matches what your system and risk assessment need.</li>
+            <li><strong>Records.</strong> Who keeps the log book up to date, and do you get certificates and results in a form you can hand to an inspector or insurer?</li>
+            <li><strong>When things go wrong.</strong> What happens after a high count or a positive <em>Legionella</em> result? Is resampling, a shot dose or an extra clean included, or charged as extra work?</li>
+          </ul>
+          <p>Our <a href="{R}cooling-tower-water-treatment.html">water treatment</a> and <a href="{R}cooling-tower-monitoring-sampling.html">monitoring and sampling</a> pages show how we split these out, if a worked example helps.</p>
+
+          <h2>Lining quotes up side by side</h2>
+          <p>The easiest way we've found is a simple spreadsheet. Put the lines above down the side and each contractor across the top. Then fill in "included", "extra at £X" or "not mentioned" for each one. The "not mentioned" boxes are where you go back and ask.</p>
+          <p>Once everything's on the same basis, the price gap often shrinks a lot. Sometimes it flips the other way.</p>
+
+          <div class="callout">
+            <span class="callout__k">A typical situation we see</span>
+            <p>Imagine two quotes for the same pair of rooftop towers. One is noticeably cheaper. Read closely, it covers monthly visits only. Chemicals are charged per drum, quarterly <em>Legionella</em> samples are extra, and dip slides are left to the site team with no training or paperwork. Add those back in and the cheaper quote is no longer cheaper. It also leaves a gap in who's doing the weekly checks.</p>
+          </div>
+
+          <h2>Questions worth asking every contractor</h2>
+          <ol>
+            <li>Have you looked at our risk assessment and log book before pricing, or is this a standard quote?</li>
+            <li>Who exactly does each weekly, monthly and quarterly task, and who records it?</li>
+            <li>Which chemicals will you use, and will you provide safety data sheets and help with COSHH assessments?</li>
+            <li>How will you take over from our current contractor without a gap in dosing or monitoring?</li>
+            <li>What do we get after each visit, and how quickly do we see lab results?</li>
+            <li>What's not included, and roughly what does it cost if we need it?</li>
+          </ol>
+          <p>A good contractor won't mind any of these. If you're moving from one contractor to another, our <a href="{R}blog/cooling-tower-handover-checklist.html">handover checklist</a> covers the practical side of the switch.</p>
+
+          <h2>A few red flags</h2>
+          <ul>
+            <li>A price given without anyone asking about your system, your risk assessment or your current results.</li>
+            <li>No mention of <em>Legionella</em> sampling, or no mention of which lab does it.</li>
+            <li>Vague wording like "full water treatment" with nothing underneath it.</li>
+            <li>A cleaning frequency that's just copied in, with nothing tying it to how your tower actually fouls. Our post on <a href="{R}blog/how-often-should-a-cooling-tower-be-cleaned.html">how often to clean a cooling tower</a> explains why that matters.</li>
+          </ul>
+
+          <h2>Cheapest isn't the point</h2>
+          <p>We're not going to tell you the cheapest quote is always wrong. Sometimes it's simply a contractor with lower overheads. The point is to be sure you're comparing the same job, and that nothing your risk assessment needs has fallen through the cracks.</p>
+          <p>Whoever you go with, the responsibility for Legionella control stays with the duty holder. A clear contract, a well-kept <a href="{R}blog/cooling-tower-log-book.html">log book</a> and a contractor who explains things properly make that a lot easier to live with.</p>
+          <p>If you'd like a quote from us to put in the pile, tell us a bit about your towers through the form. We'll itemise it line by line so it's easy to compare.</p>
+""",
+        "cta_title": "Want a quote that's easy to compare?",
+        "cta_text": "Tell us about your towers and what you've got in place now. We'll come back with an itemised quote that shows exactly what's included and what isn't.",
+    },
 ]
