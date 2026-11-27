@@ -1,0 +1,16 @@
+# Files that must NOT be published. Used by the Publish blog workflow:
+#   rsync -a --exclude-from=.deployignore ./ _site/
+# Leading "/" = only at the site root.
+/.git
+/.github
+/.gitignore
+/.deployignore
+/_tools
+/_screenshots
+/_build-notes.md
+/_blog-calendar.md
+/README.md
+/_site
+__pycache__
+*.pyc
+.DS_Store
